@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MuscleCave • Strength, Built Properly</title>
+  <meta name="description" content="MuscleCave is your digital strength cave: science-based programs, progressive overload tracking, and brutal workouts that actually work." />
+
+  <style>
+    :root {
+      --bg: #020307;
+      --bg-alt: #070a13;
+      --bg-soft: #0b0f1c;
+      --accent: #ff4040;
+      --accent-soft: rgba(255, 64, 64, 0.14);
+      --accent-strong: #ff6363;
+      --accent-gradient: linear-gradient(135deg, #ff4040, #ffb347);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --border-soft: rgba(148, 163, 184, 0.2);
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.85);
+      --radius-lg: 1.4rem;
+      --radius-xl: 1.8rem;
+      --nav-height: 76px;
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.25s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, #1e293b 0, #020307 42%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.9), rgba(2, 6, 23, 0.4));
+      border-bottom: 1px solid rgba(15, 23, 42, 0.8);
+    }
+
+    .nav {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 15%, #fff 0, #ff5555 23%, #b91c1c 60%, #000 100%);
+      box-shadow: 0 0 24px rgba(248, 113, 113, 0.7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .logo-text span:first-child {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .logo-text span:last-child {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--muted);
+      padding-bottom: 0.1rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.25rem;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--accent-gradient);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-cta a {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      padding: 0.65rem 1.5rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        background var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast);
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: #111827;
+      font-weight: 600;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 44px rgba(248, 113, 113, 0.8);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--muted);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--accent-strong);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .btn-icon {
+      font-size: 1rem;
+    }
+
+    /* Mobile nav toggle */
+    .nav-toggle {
+      display: none;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.95);
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--text);
+      position: relative;
+      transition: var(--transition-med);
+    }
+
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--text);
+      transition: var(--transition-med);
+    }
+
+    .nav-toggle span::before {
+      top: -5px;
+    }
+
+    .nav-toggle span::after {
+      top: 5px;
+    }
+
+    .nav-toggle.open span {
+      background: transparent;
+    }
+
+    .nav-toggle.open span::before {
+      transform: translateY(5px) rotate(45deg);
+    }
+
+    .nav-toggle.open span::after {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+
+    .nav-links-mobile {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 0.75rem 1.25rem 1.25rem;
+      border-bottom: 1px solid var(--border-soft);
+      background: radial-gradient(circle at top, #020617 0, #020307 55%);
+    }
+
+    .nav-links-mobile a {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .nav-links-mobile a:hover {
+      color: var(--text);
+    }
+
+    .nav-links-mobile .btn {
+      width: fit-content;
+    }
+
+    /* HERO */
+    main {
+      padding-bottom: 4rem;
+    }
+
+    .hero {
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-tag-badge {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.9);
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 4vw, 3.1rem);
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      max-width: 540px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-subtext {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .hero-subtext-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-meta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-meta-label {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.72rem;
+      color: #6b7280;
+    }
+
+    .hero-meta-value {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-soft);
+      padding: 1.2rem 1.2rem 1rem;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-card-title {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .hero-card-tag {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-stat-card {
+      border-radius: 0.85rem;
+      padding: 0.55rem 0.65rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .hero-stat-label {
+      font-size: 0.65rem;
+      color: var(--muted);
+    }
+
+    .hero-stat-value {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .hero-stat-sub {
+      font-size: 0.65rem;
+      color: #6b7280;
+    }
+
+    .hero-progress {
+      margin-bottom: 1rem;
+      border-radius: 0.9rem;
+      padding: 0.7rem 0.8rem;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .hero-progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-progress-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #020617;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-progress-fill {
+      width: 72%;
+      height: 100%;
+      background: var(--accent-gradient);
+      position: relative;
+    }
+
+    .hero-progress-fill::after {
+      content: "";
+      position: absolute;
+      right: -16px;
+      top: -4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 2px solid #f9fafb;
+      background: radial-gradient(circle at 30% 15%, #fff 0, #fed7aa 35%, #f97316 80%);
+      box-shadow: 0 0 18px rgba(251, 146, 60, 0.9);
+    }
+
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .hero-footer-avatars {
+      display: flex;
+    }
+
+    .hero-footer-avatars span {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid #020617;
+      background: #111827;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      margin-left: -6px;
+    }
+
+    .hero-footer-avatars span:first-child {
+      margin-left: 0;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .hero-orbit-orb {
+      position: absolute;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+    }
+
+    .hero-orbit-orb:nth-child(1) {
+      width: 160px;
+      height: 160px;
+      top: -30px;
+      right: -10px;
+    }
+
+    .hero-orbit-orb:nth-child(2) {
+      width: 120px;
+      height: 120px;
+      bottom: -10px;
+      left: -20px;
+    }
+
+    .hero-orbit-pill {
+      position: absolute;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.97);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      font-size: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.95);
+    }
+
+    .hero-orbit-pill span {
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .hero-orbit-pill small {
+      color: var(--muted);
+      font-size: 0.65rem;
+    }
+
+    .hero-orbit-pill:nth-child(3) {
+      top: 22%;
+      right: -6px;
+    }
+
+    .hero-orbit-pill:nth-child(4) {
+      bottom: 8%;
+      left: 6%;
+    }
+
+    .hero-orbit-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(248, 113, 113, 0.9);
+    }
+
+    /* SECTIONS GENERAL */
+    section {
+      padding: 2.5rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      color: #6b7280;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .section-description {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.6;
+    }
+
+    /* PROGRAM HIGHLIGHTS */
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      font-size: 0.68rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(248, 113, 113, 0.9);
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, #111827 0, #020617 45%, #000 100%);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      padding: 1.05rem 1.1rem;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.85);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(248, 113, 113, 0.7);
+      box-shadow: 0 26px 60px rgba(15, 23, 42, 0.95);
+      background: radial-gradient(circle at top left, #111827 0, #020617 35%, #020307 100%);
+    }
+
+    .card-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card-body {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 0.7rem;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.7rem;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .card-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .card-meta-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: #6b7280;
+    }
+
+    /* TRAINING SPLITS */
+    .splits-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .splits-table {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .splits-row {
+      display: grid;
+      grid-template-columns: 0.7fr 1.4fr 0.9fr;
+      padding: 0.65rem 0.9rem;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+      align-items: center;
+    }
+
+    .splits-row:nth-child(1) {
+      background: rgba(15, 23, 42, 0.98);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #9ca3af;
+    }
+
+    .splits-row:last-child {
+      border-bottom: none;
+    }
+
+    .splits-day {
+      font-weight: 600;
+    }
+
+    .splits-focus {
+      color: var(--muted);
+    }
+
+    .splits-load {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .splits-tagline {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+      max-width: 420px;
+      line-height: 1.6;
+    }
+
+    .splits-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .splits-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .splits-bullet {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(248, 113, 113, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.7);
+    }
+
+    .splits-note {
+      font-size: 0.75rem;
+      color: #6b7280;
+      max-width: 360px;
+    }
+
+    /* COACHES */
+    .coach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .coach-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      background: radial-gradient(circle at top left, #020617 0, #000 76%);
+      padding: 0.9rem 0.9rem 1rem;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .coach-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .coach-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 10%, #f9fafb 0, #e5e7eb 26%, #9ca3af 65%);
+      border: 1px solid rgba(148, 163, 184, 0.8);
+    }
+
+    .coach-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+
+    .coach-role {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .coach-body {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .coach-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.7rem;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    /* APP PREVIEW */
+    .app-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.6rem;
+      align-items: center;
+    }
+
+    .app-card {
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      background: radial-gradient(circle at 5% 0, #111827 0, #020617 40%, #000 90%);
+      padding: 1.1rem;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 1rem;
+    }
+
+    .app-panel {
+      border-radius: 1rem;
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      background: rgba(15, 23, 42, 0.96);
+      padding: 0.85rem 0.9rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .app-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .app-panel-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #9ca3af;
+    }
+
+    .app-panel-tag {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      font-size: 0.68rem;
+    }
+
+    .app-workout-list {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .app-workout-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+
+    .app-workout-item strong {
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    .app-workout-meta {
+      font-size: 0.68rem;
+      color: #9ca3af;
+    }
+
+    .app-calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.25rem;
+      font-size: 0.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .app-day {
+      padding: 0.25rem 0.1rem;
+      border-radius: 0.6rem;
+      text-align: center;
+      color: #6b7280;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .app-day.active {
+      color: var(--text);
+      border-color: rgba(248, 113, 113, 0.9);
+      background: var(--accent-soft);
+      box-shadow: 0 10px 22px rgba(248, 113, 113, 0.75);
+    }
+
+    .app-footnote {
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    /* PRICING */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .pricing-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      padding: 1rem 1rem 1.15rem;
+      background: radial-gradient(circle at top left, #020617 0, #000 80%);
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border-color: rgba(248, 113, 113, 0.9);
+      background: radial-gradient(circle at top left, #111827 0, #020617 40%, #000 100%);
+      box-shadow: 0 26px 70px rgba(15, 23, 42, 0.95);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.8rem;
+      font-size: 0.65rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(248, 113, 113, 0.8);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #fecaca;
+    }
+
+    .pricing-name {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+    }
+
+    .pricing-price {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .pricing-price span {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #9ca3af;
+      margin-left: 0.3rem;
+    }
+
+    .pricing-description {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.6;
+      min-height: 2.5em;
+    }
+
+    .pricing-list {
+      list-style: none;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      color: #e5e7eb;
+      margin-bottom: 0.4rem;
+    }
+
+    .pricing-list li {
+      display: inline-flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .pricing-check {
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 113, 113, 0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: #fecaca;
+    }
+
+    .pricing-footnote {
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    /* TESTIMONIALS & FAQ */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 1.6rem;
+      align-items: flex-start;
+    }
+
+    .testimonial-card {
+      border-radius: var(--radius-lg);
+      padding: 1rem 1rem 1.1rem;
+      background: radial-gradient(circle at top left, #020617 0, #000 85%);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.9);
+      display: grid;
+      grid-template-columns: 80px minmax(0, 1fr);
+      gap: 0.9rem;
+      font-size: 0.83rem;
+    }
+
+    .testimonial-photo {
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 0, #f9fafb 0, #d1d5db 35%, #6b7280 80%);
+      border: 2px solid rgba(248, 250, 252, 0.8);
+    }
+
+    .testimonial-quote {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 0.6rem;
+    }
+
+    .testimonial-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .testimonial-meta {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .testimonial-stats {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 0.6rem;
+      font-size: 0.82rem;
+      color: #9ca3af;
+    }
+
+    .testimonial-stats strong {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .faq-list {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      background: rgba(15, 23, 42, 0.98);
+      overflow: hidden;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(31, 41, 55, 0.95);
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-size: 0.83rem;
+    }
+
+    .faq-label {
+      font-weight: 500;
+    }
+
+    .faq-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      color: #9ca3af;
+      flex-shrink: 0;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition-med);
+      padding: 0 0.9rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .faq-answer-inner {
+      padding-bottom: 0.75rem;
+      padding-top: 0.15rem;
+      line-height: 1.6;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 160px;
+    }
+
+    .faq-item.open .faq-icon {
+      border-color: rgba(248, 113, 113, 0.9);
+      color: #fecaca;
+    }
+
+    /* CONTACT / CTA FOOTER */
+    .cta {
+      margin-top: 1rem;
+      padding: 1.4rem 1.4rem 1.6rem;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      background: radial-gradient(circle at top left, #111827 0, #020617 40%, #000 100%);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.6rem;
+      align-items: center;
+    }
+
+    .cta-title {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-body {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .cta-form {
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .field-input,
+    .field-textarea {
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      padding: 0.55rem 0.9rem;
+      font-size: 0.8rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+        background var(--transition-fast);
+    }
+
+    .field-textarea {
+      border-radius: 0.9rem;
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .field-input::placeholder,
+    .field-textarea::placeholder {
+      color: #6b7280;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      border-color: rgba(248, 113, 113, 0.9);
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.7);
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    .cta-footnote {
+      font-size: 0.72rem;
+      color: #6b7280;
+      margin-top: 0.1rem;
+    }
+
+    footer {
+      padding: 1.8rem 0 1.6rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #6b7280;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .splits-grid,
+      .app-grid,
+      .cta,
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .hero-grid {
+        gap: 2rem;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .program-grid,
+      .coach-grid,
+      .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      section {
+        padding: 2rem 0;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .program-grid,
+      .coach-grid,
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .testimonial-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cta {
+        padding: 1.1rem 1.1rem 1.3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo">
+        <div class="logo-mark">
+          MC
+        </div>
+        <div class="logo-text">
+          <span>MuscleCave</span>
+          <span>Built in the dark</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#programs">Programs</a>
+        <a href="#splits">Training</a>
+        <a href="#coaches">Coaches</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#results">Results</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="#faq">FAQ</a>
+        <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          Start Free Week
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+      </button>
+    </div>
+
+    <div class="nav-links-mobile" id="nav-mobile">
+      <a href="#programs">Programs</a>
+      <a href="#splits">Training</a>
+      <a href="#coaches">Coaches</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#results">Results</a>
+      <a href="#faq">FAQ</a>
+      <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        Join MuscleCave
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-tag">
+            <span class="hero-tag-badge"></span>
+            New block starts Monday — lock in now
+          </div>
+
+          <h1 class="hero-title">
+            Turn your gym into a <span>Cave</span>.
+          </h1>
+
+          <p class="hero-subtitle">
+            MuscleCave gives you brutal, science-based strength programming,
+            progressive overload tracking, and no-nonsense coaching so you
+            never walk into the gym guessing again.
+          </p>
+
+          <div class="hero-subtext">
+            <span class="hero-subtext-icon">⚡</span>
+            <span>
+              Built for lifters stuck at the same numbers — we’ll move your total,
+              or you don’t pay.
+            </span>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+              View Plans
+              <span class="btn-icon">↗</span>
+            </button>
+            <button class="btn btn-ghost" onclick="document.getElementById('results').scrollIntoView({behavior:'smooth'})">
+              See Real Transformations
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-group">
+              <span class="hero-meta-label">Lifters Inside</span>
+              <span class="hero-meta-value">2,400+</span>
+              <span class="hero-meta-label">Since Jan 2024</span>
+            </div>
+            <div class="hero-meta-group">
+              <span class="hero-meta-label">Avg total increase</span>
+              <span class="hero-meta-value">+73 kg / 12 weeks</span>
+              <span class="hero-meta-label">Squat | Bench | Deadlift</span>
+            </div>
+            <div class="hero-meta-group">
+              <span class="hero-meta-label">Commitment</span>
+              <span class="hero-meta-value">4–5 days / week</span>
+              <span class="hero-meta-label">60–80 min sessions</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <div>
+                <div class="hero-card-title">Tonight: Lower Heavy</div>
+                <small style="color:#9ca3af;font-size:0.72rem;">Block 3 • Week 2 • Session B</small>
+              </div>
+              <span class="hero-card-tag">RPE based</span>
+            </div>
+
+            <div class="hero-stats">
+              <div class="hero-stat-card">
+                <div class="hero-stat-label">Squat e1RM</div>
+                <div class="hero-stat-value">195 kg</div>
+                <div class="hero-stat-sub">+12.5 kg this block</div>
+              </div>
+              <div class="hero-stat-card">
+                <div class="hero-stat-label">Bench e1RM</div>
+                <div class="hero-stat-value">132.5 kg</div>
+                <div class="hero-stat-sub">+7.5 kg this block</div>
+              </div>
+              <div class="hero-stat-card">
+                <div class="hero-stat-label">Weekly volume</div>
+                <div class="hero-stat-value">43 sets</div>
+                <div class="hero-stat-sub">Hyperrophy focus</div>
+              </div>
+            </div>
+
+            <div class="hero-progress">
+              <div class="hero-progress-header">
+                <span>Block completion</span>
+                <span>72%</span>
+              </div>
+              <div class="hero-progress-bar">
+                <div class="hero-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="hero-footer">
+              <div>
+                <span style="color:#e5e7eb;font-size:0.78rem;">Next deload in 9 days</span><br />
+                <span style="font-size:0.72rem;color:#6b7280;">Auto-adjusts based on fatigue and performance.</span>
+              </div>
+              <div>
+                <div class="hero-footer-avatars">
+                  <span>MK</span>
+                  <span>JT</span>
+                  <span>LS</span>
+                </div>
+                <div style="margin-top:0.1rem;font-size:0.7rem;color:#9ca3af;">
+                  3 coaches online right now
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-orbit">
+              <div class="hero-orbit-orb"></div>
+              <div class="hero-orbit-orb"></div>
+
+              <div class="hero-orbit-pill">
+                <div class="hero-orbit-dot"></div>
+                <div>
+                  <span>+21 kg</span><br />
+                  <small>on squat last 8 weeks</small>
+                </div>
+              </div>
+
+              <div class="hero-orbit-pill">
+                <div class="hero-orbit-dot"></div>
+                <div>
+                  <span>92% adherence</span><br />
+                  <small>sessions completed</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROGRAM HIGHLIGHTS -->
+    <section id="programs">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Programs</div>
+            <h2 class="section-title">One Cave — three ways to train.</h2>
+          </div>
+          <p class="section-description">
+            Whether you’re chasing a bigger total, a thicker physique, or just want
+            to stop spinning your wheels, MuscleCave gives you structured tracks
+            with built-in progressions.
+          </p>
+        </div>
+
+        <div class="program-grid">
+          <article class="card">
+            <span class="pill-badge">
+              <span class="pill-dot"></span>
+              Strength First
+            </span>
+            <div class="card-label">Program · 4 days</div>
+            <h3 class="card-title">Cave Total</h3>
+            <p class="card-body">
+              Classic four-day upper/lower strength split for lifters who care
+              about squat, bench, and deadlift first — aesthetics second.
+            </p>
+            <div class="card-meta">
+              <span><span class="card-meta-dot"></span> Squat 2x / week</span>
+              <span><span class="card-meta-dot"></span> Bench 3x / week</span>
+              <span><span class="card-meta-dot"></span> RPE driven top sets</span>
+              <span><span class="card-meta-dot"></span> 60–75 min sessions</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="pill-badge">
+              <span class="pill-dot"></span>
+              Muscle Focus
+            </span>
+            <div class="card-label">Program · 5 days</div>
+            <h3 class="card-title">Cave Volume</h3>
+            <p class="card-body">
+              High-volume hypertrophy split built around heavy compounds and
+              nasty pump work. Designed to add size to lagging muscle groups.
+            </p>
+            <div class="card-meta">
+              <span><span class="card-meta-dot"></span> 16–20 hard sets / day</span>
+              <span><span class="card-meta-dot"></span> Push / Pull / Legs + focus days</span>
+              <span><span class="card-meta-dot"></span> Gym & home variants</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="pill-badge">
+              <span class="pill-dot"></span>
+              Minimalist
+            </span>
+            <div class="card-label">Program · 3 days</div>
+            <h3 class="card-title">Cave Essentials</h3>
+            <p class="card-body">
+              Three brutally efficient full-body sessions per week. For busy
+              lifters who still want numbers that turn heads.
+            </p>
+            <div class="card-meta">
+              <span><span class="card-meta-dot"></span> 3x full-body</span>
+              <span><span class="card-meta-dot"></span> 45–60 min</span>
+              <span><span class="card-meta-dot"></span> Every set tracked</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING SPLITS -->
+    <section id="splits">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Training engine</div>
+            <h2 class="section-title">Every week mapped. No fluff.</h2>
+          </div>
+          <p class="section-description">
+            You’ll know exactly what to lift, when to push, and when to back off.
+            The plan adapts based on how your last sessions actually went.
+          </p>
+        </div>
+
+        <div class="splits-grid">
+          <div>
+            <p class="splits-tagline">
+              Our most popular split is a 4–day Upper / Lower program that alternates
+              heavy and volume days to drive strength and muscle without frying your joints.
+            </p>
+            <ul class="splits-list">
+              <li>
+                <span class="splits-bullet"></span>
+                Top sets guided by RPE + backoff work so volume auto-regulates with you
+              </li>
+              <li>
+                <span class="splits-bullet"></span>
+                Exercise swaps for home gyms, limited equipment, and cranky knees
+              </li>
+              <li>
+                <span class="splits-bullet"></span>
+                Built-in deloads, fatigue checks, and “Cave Mode” PR weeks
+              </li>
+            </ul>
+            <p class="splits-note">
+              Hit 80%+ adherence and we expect your total to move. If it doesn’t, we’ll
+              adjust your programming inside MuscleCave at no extra cost.
+            </p>
+          </div>
+
+          <div class="splits-table">
+            <div class="splits-row">
+              <div>Day</div>
+              <div>Focus</div>
+              <div>Load</div>
+            </div>
+            <div class="splits-row">
+              <div class="splits-day">Mon · Upper Heavy</div>
+              <div class="splits-focus">Bench, incline, weighted dips + back work</div>
+              <div class="splits-load">3–6 reps · 85–90% 1RM</div>
+            </div>
+            <div class="splits-row">
+              <div class="splits-day">Tue · Lower Heavy</div>
+              <div class="splits-focus">Squat, RDL, core & hamstring accessories</div>
+              <div class="splits-load">3–5 reps · 80–88% 1RM</div>
+            </div>
+            <div class="splits-row">
+              <div class="splits-day">Thu · Upper Volume</div>
+              <div class="splits-focus">Back & chest volume, arm specialization</div>
+              <div class="splits-load">8–12 reps · 65–75% 1RM</div>
+            </div>
+            <div class="splits-row">
+              <div class="splits-day">Fri · Lower Volume</div>
+              <div class="splits-focus">Hip hinge, quads & glutes, calves</div>
+              <div class="splits-load">6–12 reps · 70–78% 1RM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COACHES -->
+    <section id="coaches">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Coaching</div>
+            <h2 class="section-title">Real lifters. Real eyes on your training.</h2>
+          </div>
+          <p class="section-description">
+            You’re not tossed into a faceless app. Our team has handled thousands of
+            lifters from first 100 kg squat to elite totals — and they actually answer.
+          </p>
+        </div>
+
+        <div class="coach-grid">
+          <article class="coach-card">
+            <div class="coach-header">
+              <div class="coach-avatar"></div>
+              <div>
+                <div class="coach-name">Mara K.</div>
+                <div class="coach-role">Head Strength Coach</div>
+              </div>
+            </div>
+            <p class="coach-body">
+              Competitive powerlifter, S&C coach, and data geek. Designs the templates
+              that power Cave Total and Cave Essentials — with obsession-level detail.
+            </p>
+            <div class="coach-meta">
+              <span>📈 1,200+ lifters run</span>
+              <span>💪 3x bodyweight deadlift</span>
+              <span>🏋️‍♀️ Loves brutal RDLs</span>
+            </div>
+          </article>
+
+          <article class="coach-card">
+            <div class="coach-header">
+              <div class="coach-avatar"></div>
+              <div>
+                <div class="coach-name">Jules T.</div>
+                <div class="coach-role">Hypertrophy Lead</div>
+              </div>
+            </div>
+            <p class="coach-body">
+              Specializes in building “looks like they lift” physiques. If you have
+              lagging delts, arms, or back — Jules is the reason they stop lagging.
+            </p>
+            <div class="coach-meta">
+              <span>📊 8–12 week recomps</span>
+              <span>🏆 Physique competitor</span>
+              <span>🔥 Aesthetic focus blocks</span>
+            </div>
+          </article>
+
+          <article class="coach-card">
+            <div class="coach-header">
+              <div class="coach-avatar"></div>
+              <div>
+                <div class="coach-name">Leo S.</div>
+                <div class="coach-role">Movement & Rehab</div>
+              </div>
+            </div>
+            <p class="coach-body">
+              Helps you keep training around cranky shoulders, backs, and knees with
+              smart exercise swaps instead of just telling you to “rest”.
+            </p>
+            <div class="coach-meta">
+              <span>🩺 Rehab-informed tweaks</span>
+              <span>🧠 Mobility that actually matters</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- APP PREVIEW -->
+    <section id="results">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Inside the Cave</div>
+            <h2 class="section-title">Your training, tracked like a lab experiment.</h2>
+          </div>
+          <p class="section-description">
+            Log every set, watch your estimated max and volume climb, and compare
+            block to block. The app keeps receipts so you always know if you’re
+            actually progressing.
+          </p>
+        </div>
+
+        <div class="app-grid">
+          <div class="app-card">
+            <div class="app-panel">
+              <div class="app-panel-header">
+                <span class="app-panel-title">Tonight · Lower Heavy</span>
+                <span class="app-panel-tag">Block 3 · W2D2</span>
+              </div>
+              <ul class="app-workout-list">
+                <li class="app-workout-item">
+                  <div>
+                    <strong>Back Squat</strong>
+                    <div class="app-workout-meta">1x3 @ RPE 8, 3x5 backoff</div>
+                  </div>
+                  <div class="app-workout-meta">Last: 172.5 kg</div>
+                </li>
+                <li class="app-workout-item">
+                  <div>
+                    <strong>Paused Squat</strong>
+                    <div class="app-workout-meta">3x4 @ RPE 7</div>
+                  </div>
+                  <div class="app-workout-meta">Last: 145 kg</div>
+                </li>
+                <li class="app-workout-item">
+                  <div>
+                    <strong>RDL</strong>
+                    <div class="app-workout-meta">3x6 @ RPE 8</div>
+                  </div>
+                  <div class="app-workout-meta">Last: 160 kg</div>
+                </li>
+              </ul>
+              <p class="app-footnote">
+                After each session, MuscleCave updates your e1RM curve & fatigue score.
+                If you’re cooked, your next sessions auto-adjust.
+              </p>
+            </div>
+
+            <div class="app-panel">
+              <div class="app-panel-header">
+                <span class="app-panel-title">Block Overview</span>
+                <span class="app-panel-tag">Progress</span>
+              </div>
+              <div class="app-calendar-grid">
+                <div class="app-day active">M</div>
+                <div class="app-day active">T</div>
+                <div class="app-day">W</div>
+                <div class="app-day active">T</div>
+                <div class="app-day active">F</div>
+                <div class="app-day">S</div>
+                <div class="app-day">S</div>
+              </div>
+              <p class="app-footnote">
+                18 / 20 sessions completed · 90% adherence · Next deload auto-scheduled.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <p class="splits-tagline">
+              This isn’t another “PDF program”. MuscleCave tracks your sessions, 
+              adapts the plan, and sends your coach the data they actually need.
+            </p>
+            <ul class="splits-list">
+              <li>
+                <span class="splits-bullet"></span>
+                Auto e1RM updates for squat, bench, deadlift, and key accessories
+              </li>
+              <li>
+                <span class="splits-bullet"></span>
+                Volume and fatigue score per week so you know when to push or deload
+              </li>
+              <li>
+                <span class="splits-bullet"></span>
+                Block-by-block graphs so you can see your strength curve climb
+              </li>
+            </ul>
+            <button class="btn btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+              Get access to the app
+              <span class="btn-icon">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Pricing</div>
+            <h2 class="section-title">Start where you’re at. Scale as you grow.</h2>
+          </div>
+          <p class="section-description">
+            Every plan includes the full app, all programs, and form checks.
+            Choose how close you want a coach watching your training.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <h3 class="pricing-name">Cave Base</h3>
+            <div class="pricing-price">$29<span>/ month</span></div>
+            <p class="pricing-description">
+              For self-starters who want structured programs and tracking without full coaching.
+            </p>
+            <ul class="pricing-list">
+              <li><span class="pricing-check">✓</span> All MuscleCave programs</li>
+              <li><span class="pricing-check">✓</span> App-based tracking & analytics</li>
+              <li><span class="pricing-check">✓</span> Monthly Q&A calls</li>
+            </ul>
+            <button class="btn btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+              Start Free Week
+            </button>
+            <p class="pricing-footnote">
+              Cancel anytime. Keep your last block as a PDF.
+            </p>
+          </article>
+
+          <article class="pricing-card featured">
+            <div class="pricing-badge">Most popular</div>
+            <h3 class="pricing-name">Cave Coached</h3>
+            <div class="pricing-price">$79<span>/ month</span></div>
+            <p class="pricing-description">
+              For lifters who want a coach to review logs, tweak blocks, and
+              keep them brutally honest.
+            </p>
+            <ul class="pricing-list">
+              <li><span class="pricing-check">✓</span> Everything in Base</li>
+              <li><span class="pricing-check">✓</span> Weekly form checks (video)</li>
+              <li><span class="pricing-check">✓</span> Block-by-block program tweaks</li>
+              <li><span class="pricing-check">✓</span> 24–48h DM response time</li>
+            </ul>
+            <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+              Apply for Coaching
+              <span class="btn-icon">→</span>
+            </button>
+            <p class="pricing-footnote">
+              Spots are limited. We only take lifters we’re confident we can move.
+            </p>
+          </article>
+
+          <article class="pricing-card">
+            <h3 class="pricing-name">Cave Elite</h3>
+            <div class="pricing-price">$179<span>/ month</span></div>
+            <p class="pricing-description">
+              For competitors, serious strength chasers, and lifters prepping for a meet.
+            </p>
+            <ul class="pricing-list">
+              <li><span class="pricing-check">✓</span> Everything in Coached</li>
+              <li><span class="pricing-check">✓</span> 1:1 monthly strategy calls</li>
+              <li><span class="pricing-check">✓</span> Meet day game plan</li>
+              <li><span class="pricing-check">✓</span> Priority message support</li>
+            </ul>
+            <button class="btn btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+              Talk to a Coach
+            </button>
+            <p class="pricing-footnote">
+              Best for lifters with at least 1–2 years of consistent training.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS + FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Proof & details</div>
+            <h2 class="section-title">Real results, straight answers.</h2>
+          </div>
+          <p class="section-description">
+            This isn’t magic. It’s consistent work stacked week after week —
+            with a plan that doesn’t let you hide.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <article class="testimonial-card">
+            <div class="testimonial-photo"></div>
+            <div>
+              <p class="testimonial-quote">
+                “I stalled at a 180 kg squat for almost a year. Twelve weeks into
+                MuscleCave, I hit 200 kg on a day that felt like a normal heavy triple.
+                The plan is simple, but it’s ruthless about progression.”
+              </p>
+              <div class="testimonial-name">Adrian · 29</div>
+              <div class="testimonial-meta">Down 4 kg bodyweight · +37 kg on total</div>
+              <div class="testimonial-stats">
+                <div>
+                  <strong>+20 kg</strong><br />
+                  Squat
+                </div>
+                <div>
+                  <strong>+7.5 kg</strong><br />
+                  Bench
+                </div>
+                <div>
+                  <strong>+10 kg</strong><br />
+                  Deadlift
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item">
+              <button class="faq-question">
+                <span class="faq-label">Do I need to be “advanced” to use MuscleCave?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  No. If you can squat, press, and hinge with reasonable form, you’re
+                  good. We have lifters from “first time touching a barbell” to
+                  national-level competitors inside the Cave.
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                <span class="faq-label">What equipment do I need?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  At minimum: barbell, rack, bench, and some plates. Dumbbells and a
+                  cable stack help, but every program has no-frills variants for
+                  basic commercial or home gyms.
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                <span class="faq-label">How does the free week work?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  You’ll get full access to the app and programs for 7 days. If it’s
+                  not for you, cancel in two clicks. No weird fine print, no messages
+                  begging you to stay.
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">
+                <span class="faq-label">What if I miss sessions?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Life happens. The app automatically reflows your week if you miss
+                  days, and coaches can adjust your block if you’re consistently
+                  training only 2–3 days.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / CTA -->
+    <section id="contact">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2 class="cta-title">Ready to train like it actually matters?</h2>
+            <p class="cta-body">
+              Drop your details, and we’ll send you a short intake plus a free 7-day
+              block tailored to your schedule. No spam, no random “motivation quotes”.
+            </p>
+          </div>
+          <form class="cta-form" onsubmit="event.preventDefault(); alert('Demo only: hook this up to your backend or form service.');">
+            <div class="field-group">
+              <label class="field-label" for="name">Name</label>
+              <input class="field-input" id="name" type="text" placeholder="E.g. Alex I." required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="email">Email</label>
+              <input class="field-input" id="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="goal">Main goal</label>
+              <textarea class="field-textarea" id="goal" placeholder="E.g. Add 30 kg to my total and stop skipping lower days."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              Claim Free 7-Day Block
+              <span class="btn-icon">→</span>
+            </button>
+            <p class="cta-footnote">
+              We’ll reply within 24 hours. If you don’t see anything, check your spam folder.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> MuscleCave. Built in the dark.</div>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById("nav-toggle");
+    const navMobile = document.getElementById("nav-mobile");
+
+    navToggle.addEventListener("click", () => {
+      navToggle.classList.toggle("open");
+      if (navMobile.style.display === "flex") {
+        navMobile.style.display = "none";
+      } else {
+        navMobile.style.display = "flex";
+      }
+    });
+
+    // Close mobile nav on link click
+    navMobile.querySelectorAll("a, button").forEach((el) => {
+      el.addEventListener("click", () => {
+        navMobile.style.display = "none";
+        navToggle.classList.remove("open");
+      });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll(".faq-item").forEach((item) => {
+      const btn = item.querySelector(".faq-question");
+      const icon = item.querySelector(".faq-icon");
+
+      btn.addEventListener("click", () => {
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("open"));
+
+        if (!isOpen) {
+          item.classList.add("open");
+          icon.textContent = "−";
+        } else {
+          icon.textContent = "+";
+        }
+
+        document.querySelectorAll(".faq-item").forEach((i) => {
+          if (!i.classList.contains("open")) {
+            const ic = i.querySelector(".faq-icon");
+            if (ic) ic.textContent = "+";
+          }
+        });
+      });
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
